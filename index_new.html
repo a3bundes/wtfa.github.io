@@ -1,0 +1,1212 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Александр — AI Engineering &amp; IT Systems | WTFA</title>
+  <meta name="description" content="Александр. 12 лет в IT. AI Engineering, Python, LLM, RAG, AI Agents, корпоративные IT-системы и автоматизация.">
+  <meta name="theme-color" content="#090a0f">
+
+  <link rel="canonical" href="https://wtfa.ru/index_new.html">
+
+  <meta property="og:site_name" content="WTFA">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:title" content="Александр — AI Engineering &amp; IT Systems">
+  <meta property="og:description" content="От корпоративной инфраструктуры до искусственного интеллекта.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://wtfa.ru/index_new.html">
+  <meta property="og:image" content="https://wtfa.ru/assets/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="apple-touch-icon" href="assets/icon-180.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg: #090a0f;
+      --surface: #10121a;
+      --surface2: #151824;
+      --border: rgba(255,255,255,.09);
+      --text: #f0f1f7;
+      --muted: #898da0;
+      --blue: #8295ff;
+      --purple: #b09aff;
+      --green: #83d6b1;
+      --mono: "DM Mono", monospace;
+      --font: "Manrope", sans-serif;
+      --container: 1160px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 90px;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font);
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: -1;
+      background:
+        radial-gradient(ellipse at 75% 5%, rgba(108,105,210,.13), transparent 36%),
+        radial-gradient(ellipse at 5% 45%, rgba(74,105,180,.07), transparent 35%);
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    a:focus-visible,
+    button:focus-visible {
+      outline: 2px solid var(--blue);
+      outline-offset: 3px;
+      border-radius: 4px;
+    }
+
+    .skip-link {
+      position: absolute;
+      left: 16px;
+      top: -60px;
+      z-index: 200;
+      padding: 10px 16px;
+      background: var(--text);
+      color: #11121a;
+      font-size: 13px;
+      font-weight: 700;
+      border-radius: 5px;
+      transition: top .2s ease;
+    }
+
+    .skip-link:focus {
+      top: 12px;
+    }
+
+    .container {
+      width: min(var(--container), calc(100% - 48px));
+      margin: auto;
+    }
+
+    .mono {
+      font-family: var(--mono);
+      letter-spacing: .04em;
+    }
+
+    .eyebrow {
+      color: var(--blue);
+      font: 12px var(--mono);
+      letter-spacing: .13em;
+      text-transform: uppercase;
+    }
+
+    .gradient {
+      background: linear-gradient(110deg, #a5b3ff, #bba2ff 65%, #d0a8ec);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .section {
+      padding: 112px 0;
+      border-top: 1px solid var(--border);
+    }
+
+    .section-heading {
+      margin-bottom: 48px;
+      max-width: 720px;
+    }
+
+    .section-heading h2 {
+      font-size: clamp(32px, 5vw, 48px);
+      line-height: 1.2;
+      letter-spacing: -.055em;
+      margin: 16px 0;
+    }
+
+    .section-heading p {
+      color: var(--muted);
+      font-size: 15px;
+      max-width: 620px;
+    }
+
+    /* Navigation */
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(9,10,15,.86);
+      -webkit-backdrop-filter: blur(20px);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    nav {
+      height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo {
+      font-size: 21px;
+      font-weight: 800;
+      letter-spacing: -.07em;
+    }
+
+    .logo span {
+      color: var(--blue);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 30px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .nav-links a:hover {
+      color: var(--text);
+    }
+
+    .nav-contact {
+      border: 1px solid var(--border);
+      padding: 9px 16px;
+      border-radius: 6px;
+      color: var(--text) !important;
+    }
+
+    /* Hero */
+
+    .hero {
+      min-height: 680px;
+      display: flex;
+      align-items: center;
+      padding: 100px 0 110px;
+      position: relative;
+    }
+
+    .hero-content {
+      max-width: 900px;
+    }
+
+    .hero-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 13px;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      margin-bottom: 36px;
+      color: #b6b9c9;
+      font-size: 11px;
+      font-family: var(--mono);
+    }
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      background: var(--green);
+      border-radius: 50%;
+      box-shadow: 0 0 12px rgba(131,214,177,.6);
+    }
+
+    .hero h1 {
+      font-size: clamp(48px, 8vw, 94px);
+      line-height: 1.04;
+      letter-spacing: -.075em;
+      font-weight: 800;
+      max-width: 950px;
+    }
+
+    .hero-subtitle {
+      font-size: clamp(17px, 2.5vw, 23px);
+      color: #b8bbca;
+      margin-top: 32px;
+      max-width: 720px;
+      line-height: 1.65;
+    }
+
+    .hero-description {
+      margin-top: 18px;
+      color: var(--muted);
+      font-size: 14px;
+      max-width: 650px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 40px;
+    }
+
+    .button {
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 23px;
+      border-radius: 5px;
+      font-size: 13px;
+      font-weight: 700;
+      transition: .25s;
+    }
+
+    .button-primary {
+      background: #e9ebff;
+      color: #11121a;
+    }
+
+    .button-primary:hover {
+      background: white;
+      transform: translateY(-2px);
+    }
+
+    .button-secondary {
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+
+    .button-secondary:hover {
+      border-color: var(--blue);
+    }
+
+    .hero-meta {
+      display: flex;
+      gap: 36px;
+      flex-wrap: wrap;
+      margin-top: 75px;
+      padding-top: 28px;
+      border-top: 1px solid var(--border);
+    }
+
+    .meta-item strong {
+      display: block;
+      font-size: 27px;
+      letter-spacing: -.05em;
+    }
+
+    .meta-item span {
+      color: var(--muted);
+      font: 10px var(--mono);
+      text-transform: uppercase;
+    }
+
+    /* Expertise */
+
+    .expertise-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+    }
+
+    .expertise-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 34px;
+      border-radius: 8px;
+      transition: .3s;
+    }
+
+    .expertise-card:hover {
+      border-color: rgba(130,149,255,.4);
+      transform: translateY(-3px);
+    }
+
+    .card-number {
+      color: var(--blue);
+      font: 12px var(--mono);
+    }
+
+    .expertise-card h3 {
+      font-size: 24px;
+      margin: 23px 0 13px;
+      letter-spacing: -.04em;
+    }
+
+    .expertise-card p {
+      color: var(--muted);
+      font-size: 13px;
+      margin-bottom: 25px;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 22px;
+    }
+
+    .tag {
+      font: 10px var(--mono);
+      padding: 7px 10px;
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      border-radius: 3px;
+      color: #c3c6d6;
+    }
+
+    /* Projects */
+
+    .projects {
+      display: grid;
+      gap: 18px;
+    }
+
+    .project {
+      display: grid;
+      grid-template-columns: 1fr 1.5fr;
+      gap: 45px;
+      padding: 37px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      transition: .3s;
+    }
+
+    .project:hover {
+      border-color: rgba(176,154,255,.35);
+    }
+
+    .project-index {
+      font: 12px var(--mono);
+      color: var(--blue);
+    }
+
+    .project h3 {
+      font-size: 25px;
+      line-height: 1.3;
+      letter-spacing: -.04em;
+      margin: 18px 0;
+    }
+
+    .project-type {
+      font: 10px var(--mono);
+      color: var(--muted);
+      text-transform: uppercase;
+    }
+
+    .project-details p {
+      color: var(--muted);
+      font-size: 13px;
+      margin-bottom: 20px;
+    }
+
+    .project-details ul {
+      list-style: none;
+      display: grid;
+      gap: 10px;
+    }
+
+    .project-details li {
+      color: #c4c6d2;
+      font-size: 12px;
+      padding-left: 18px;
+      position: relative;
+    }
+
+    .project-details li::before {
+      content: "↗";
+      position: absolute;
+      left: 0;
+      color: var(--blue);
+    }
+
+    /* Results */
+
+    .results-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    .result {
+      padding: 30px 24px;
+      background: var(--surface);
+      border-right: 1px solid var(--border);
+    }
+
+    .result:last-child {
+      border: 0;
+    }
+
+    .result strong {
+      font-size: clamp(27px, 4vw, 42px);
+      letter-spacing: -.07em;
+      display: block;
+    }
+
+    .result p {
+      color: var(--muted);
+      font-size: 11px;
+      margin-top: 8px;
+    }
+
+    /* Stack */
+
+    .stack-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+
+    .stack-group {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 25px;
+    }
+
+    .stack-group h3 {
+      font-size: 14px;
+      margin-bottom: 18px;
+    }
+
+    .stack-group p {
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 2.2;
+    }
+
+    /* About */
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 70px;
+    }
+
+    .about-text {
+      color: #b5b8c6;
+      font-size: 14px;
+      line-height: 1.9;
+    }
+
+    .about-text p + p {
+      margin-top: 20px;
+    }
+
+    .about-facts {
+      display: grid;
+      gap: 0;
+    }
+
+    .fact {
+      padding: 18px 0;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      font-size: 12px;
+    }
+
+    .fact span {
+      color: var(--muted);
+    }
+
+    .fact strong {
+      text-align: right;
+      font-weight: 600;
+    }
+
+    /* Contact */
+
+    .contact-section {
+      text-align: center;
+      padding: 120px 0;
+      background:
+        radial-gradient(ellipse at 50% 100%, rgba(108,105,210,.13), transparent 60%);
+    }
+
+    .contact-section h2 {
+      font-size: clamp(38px, 7vw, 66px);
+      line-height: 1.15;
+      letter-spacing: -.065em;
+      margin: 20px auto;
+      max-width: 750px;
+    }
+
+    .contact-section p {
+      color: var(--muted);
+      font-size: 14px;
+      margin-bottom: 35px;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 27px 0;
+    }
+
+    .footer-content {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      color: var(--muted);
+      font-size: 11px;
+    }
+
+    .footer-content strong {
+      color: var(--text);
+    }
+
+    /* Animations */
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity .7s ease, transform .7s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Responsive */
+
+    @media (max-width: 800px) {
+      .nav-links {
+        gap: 15px;
+      }
+
+      .nav-links a:not(.nav-contact) {
+        display: none;
+      }
+
+      .hero {
+        min-height: auto;
+        padding: 95px 0 75px;
+      }
+
+      .hero-meta {
+        gap: 24px;
+      }
+
+      .project {
+        grid-template-columns: 1fr;
+        gap: 22px;
+      }
+
+      .results-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .result:nth-child(2) {
+        border-right: 0;
+      }
+
+      .result:nth-child(-n+2) {
+        border-bottom: 1px solid var(--border);
+      }
+
+      .result:last-child {
+        border-right: 0;
+      }
+
+      .stack-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .about-grid {
+        grid-template-columns: 1fr;
+        gap: 35px;
+      }
+    }
+
+    @media (max-width: 550px) {
+      .container {
+        width: calc(100% - 36px);
+      }
+
+      .section {
+        padding: 75px 0;
+      }
+
+      .hero h1 {
+        font-size: 49px;
+      }
+
+      .hero-meta {
+        gap: 20px;
+      }
+
+      .meta-item strong {
+        font-size: 23px;
+      }
+
+      .expertise-grid,
+      .stack-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .expertise-card,
+      .project {
+        padding: 24px;
+      }
+
+      .result {
+        padding: 23px 15px;
+      }
+
+      .footer-content {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .contact-section {
+        padding: 85px 0;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        scroll-behavior: auto !important;
+        transition: none !important;
+        animation: none !important;
+      }
+
+      .reveal {
+        opacity: 1;
+        transform: none;
+      }
+    }
+  </style>
+
+  <noscript>
+    <style>
+      .reveal { opacity: 1; transform: none; }
+    </style>
+  </noscript>
+</head>
+
+<body>
+
+<a href="#main" class="skip-link">К основному содержанию</a>
+
+<header>
+  <div class="container">
+    <nav aria-label="Основная навигация">
+      <a href="#" class="logo">WTFA<span aria-hidden="true">.</span></a>
+
+      <div class="nav-links">
+        <a href="#expertise">Компетенции</a>
+        <a href="#projects">Проекты</a>
+        <a href="#experience">Опыт</a>
+        <a href="#stack">Технологии</a>
+        <a href="#contact" class="nav-contact">Связаться ↗</a>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- HERO -->
+
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="container">
+      <div class="hero-content">
+
+        <div class="hero-label">
+          <span class="status-dot" aria-hidden="true"></span>
+          AI ENGINEERING / IT SYSTEMS / PYTHON
+        </div>
+
+        <h1 id="hero-title">
+          От инфраструктуры
+          до <span class="gradient">искусственного интеллекта.</span>
+        </h1>
+
+        <p class="hero-subtitle">
+          Александр — AI Integration &amp; IT Systems Engineer
+        </p>
+
+        <p class="hero-description">
+          12 лет в IT. Разрабатываю AI-решения, интегрирую
+          языковые модели в реальные процессы, автоматизирую
+          задачи и создаю надёжные технические системы.
+        </p>
+
+        <div class="hero-actions">
+          <a href="#projects" class="button button-primary">
+            Смотреть проекты ↗
+          </a>
+          <a href="#contact" class="button button-secondary">
+            Обсудить сотрудничество
+          </a>
+        </div>
+
+        <div class="hero-meta">
+          <div class="meta-item">
+            <strong>12+</strong>
+            <span>лет в IT</span>
+          </div>
+          <div class="meta-item">
+            <strong>99.95%</strong>
+            <span>SLA систем</span>
+          </div>
+          <div class="meta-item">
+            <strong>10K+</strong>
+            <span>пользователей</span>
+          </div>
+          <div class="meta-item">
+            <strong>AI × IT</strong>
+            <span>основные направления</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPERTISE -->
+
+  <section class="section" id="expertise" aria-labelledby="expertise-title">
+    <div class="container">
+
+      <div class="section-heading reveal">
+        <div class="eyebrow">01 / Expertise</div>
+        <h2 id="expertise-title">Две стороны<br><span class="gradient">одной инженерии.</span></h2>
+        <p>
+          Современная разработка AI-систем и фундаментальный
+          опыт работы с корпоративной IT-инфраструктурой.
+        </p>
+      </div>
+
+      <div class="expertise-grid">
+
+        <article class="expertise-card reveal">
+          <div class="card-number">01 — AI ENGINEERING</div>
+          <h3>Искусственный интеллект</h3>
+          <p>
+            Разработка и интеграция решений на базе LLM.
+            AI-агенты, RAG-архитектуры, автоматизация
+            и локальный инференс.
+          </p>
+          <div class="tags">
+            <span class="tag">Python</span>
+            <span class="tag">LLM</span>
+            <span class="tag">RAG</span>
+            <span class="tag">Embeddings</span>
+            <span class="tag">Reranking</span>
+            <span class="tag">Function Calling</span>
+            <span class="tag">Ollama</span>
+            <span class="tag">AI Agents</span>
+          </div>
+        </article>
+
+        <article class="expertise-card reveal">
+          <div class="card-number">02 — ENTERPRISE IT</div>
+          <h3>Корпоративные системы</h3>
+          <p>
+            Эксплуатация, развитие и внедрение
+            информационных систем. Управление
+            IT-процессами и повышение надёжности.
+          </p>
+          <div class="tags">
+            <span class="tag">ITSM</span>
+            <span class="tag">SimpleOne</span>
+            <span class="tag">BMC Remedy</span>
+            <span class="tag">SQL</span>
+            <span class="tag">Grafana</span>
+            <span class="tag">SSRS</span>
+            <span class="tag">SLA</span>
+            <span class="tag">RCA</span>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+
+  <section class="section" id="projects" aria-labelledby="projects-title">
+    <div class="container">
+
+      <div class="section-heading reveal">
+        <div class="eyebrow">02 / Selected Projects</div>
+        <h2 id="projects-title">Практика важнее<br><span class="gradient">громких слов.</span></h2>
+        <p>
+          Технические проекты, внедрения и решения,
+          демонстрирующие практический опыт.
+        </p>
+      </div>
+
+      <div class="projects">
+
+        <article class="project reveal">
+          <div>
+            <div class="project-index">PROJECT / 001</div>
+            <h3>WTFA — AI Engineering Lab</h3>
+            <div class="project-type">APRIL 2026 — PRESENT</div>
+          </div>
+
+          <div class="project-details">
+            <p>
+              Персональная инженерная лаборатория для
+              разработки, тестирования и интеграции
+              современных AI-технологий.
+            </p>
+            <ul>
+              <li>Разработка Python-сервисов и AI-агентов.</li>
+              <li>RAG: чанкинг, embeddings, retrieval и reranking.</li>
+              <li>Интеграция LLM через API и локальный инференс.</li>
+              <li>Function calling и взаимодействие с внешними системами.</li>
+              <li>Работа с Docker, Linux и серверной инфраструктурой.</li>
+            </ul>
+            <div class="tags">
+              <span class="tag">Python</span>
+              <span class="tag">LLM</span>
+              <span class="tag">RAG</span>
+              <span class="tag">Ollama</span>
+              <span class="tag">Docker</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="project reveal">
+          <div>
+            <div class="project-index">PROJECT / 002</div>
+            <h3>Миграция ITSM-платформы</h3>
+            <div class="project-type">ENTERPRISE IT</div>
+          </div>
+
+          <div class="project-details">
+            <p>
+              Участие в переходе от BMC Remedy к SimpleOne.
+              Оптимизация процессов обработки обращений
+              и повышение эффективности сервисного управления.
+            </p>
+            <ul>
+              <li>Работа с процессами ITSM и Service Management.</li>
+              <li>Анализ пользовательских сценариев.</li>
+              <li>SQL-аналитика и отчётность.</li>
+              <li>Оптимизация процессов обработки заявок.</li>
+              <li>Сокращение времени обработки заявок на 20%.</li>
+            </ul>
+            <div class="tags">
+              <span class="tag">BMC Remedy</span>
+              <span class="tag">SimpleOne</span>
+              <span class="tag">SQL</span>
+              <span class="tag">ITSM</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="project reveal">
+          <div>
+            <div class="project-index">PROJECT / 003</div>
+            <h3>Infrastructure &amp; Reliability</h3>
+            <div class="project-type">ENTERPRISE OPERATIONS</div>
+          </div>
+
+          <div class="project-details">
+            <p>
+              Эксплуатация и повышение надёжности
+              корпоративных информационных систем.
+              Работа с инцидентами, мониторингом
+              и причинами отказов.
+            </p>
+            <ul>
+              <li>Поддержка систем для 10 000+ сотрудников.</li>
+              <li>Обеспечение SLA 99,95%.</li>
+              <li>Мониторинг и аналитика с Grafana и SSRS.</li>
+              <li>Более 50 RCA-разборов.</li>
+              <li>Снижение повторных сбоев на 75%.</li>
+            </ul>
+            <div class="tags">
+              <span class="tag">Grafana</span>
+              <span class="tag">SQL</span>
+              <span class="tag">RCA</span>
+              <span class="tag">Monitoring</span>
+              <span class="tag">SLA</span>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- RESULTS -->
+
+  <section class="section" id="experience" aria-labelledby="results-title">
+    <div class="container">
+
+      <div class="section-heading reveal">
+        <div class="eyebrow">03 / Results</div>
+        <h2 id="results-title">Опыт, измеримый<br><span class="gradient">результатами.</span></h2>
+      </div>
+
+      <div class="results-grid reveal">
+        <div class="result">
+          <strong>99.95%</strong>
+          <p>Показатель SLA</p>
+        </div>
+        <div class="result">
+          <strong>10K+</strong>
+          <p>Пользователей систем</p>
+        </div>
+        <div class="result">
+          <strong>−75%</strong>
+          <p>Повторные сбои</p>
+        </div>
+        <div class="result">
+          <strong>−20%</strong>
+          <p>Время обработки заявок</p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- STACK -->
+
+  <section class="section" id="stack" aria-labelledby="stack-title">
+    <div class="container">
+
+      <div class="section-heading reveal">
+        <div class="eyebrow">04 / Technology Stack</div>
+        <h2 id="stack-title">Инструменты<br><span class="gradient">и технологии.</span></h2>
+        <p>
+          Технологический стек, используемый
+          в разработке, интеграции и эксплуатации.
+        </p>
+      </div>
+
+      <div class="stack-grid">
+
+        <div class="stack-group reveal">
+          <h3>AI &amp; Machine Learning</h3>
+          <p>
+            LLM / RAG<br>
+            Embeddings<br>
+            Reranking<br>
+            Ollama<br>
+            Function Calling<br>
+            AI Agents
+          </p>
+        </div>
+
+        <div class="stack-group reveal">
+          <h3>Development</h3>
+          <p>
+            Python<br>
+            Pandas / NumPy<br>
+            PyArrow / PySpark<br>
+            REST API / JSON<br>
+            Git / GitHub<br>
+            VS Code
+          </p>
+        </div>
+
+        <div class="stack-group reveal">
+          <h3>Data &amp; Databases</h3>
+          <p>
+            SQL<br>
+            PostgreSQL<br>
+            Oracle<br>
+            Data Processing<br>
+            Data Quality<br>
+            Analytics
+          </p>
+        </div>
+
+        <div class="stack-group reveal">
+          <h3>Infrastructure</h3>
+          <p>
+            Linux<br>
+            Docker<br>
+            Nginx<br>
+            GPU NVIDIA Tesla<br>
+            Monitoring<br>
+            Grafana
+          </p>
+        </div>
+
+        <div class="stack-group reveal">
+          <h3>Enterprise Systems</h3>
+          <p>
+            ITSM<br>
+            BMC Remedy<br>
+            SimpleOne<br>
+            SLA Management<br>
+            Incident Management<br>
+            RCA
+          </p>
+        </div>
+
+        <div class="stack-group reveal">
+          <h3>Automation &amp; Integration</h3>
+          <p>
+            REST API<br>
+            Telegram API<br>
+            n8n<br>
+            Workflow Automation<br>
+            System Integration<br>
+            JSON
+          </p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+
+  <section class="section" id="about" aria-labelledby="about-title">
+    <div class="container">
+
+      <div class="section-heading reveal">
+        <div class="eyebrow">05 / About</div>
+        <h2 id="about-title">Инженерный подход.<br><span class="gradient">Системное мышление.</span></h2>
+      </div>
+
+      <div class="about-grid reveal">
+
+        <div class="about-text">
+          <p>
+            Мой профессиональный путь начался с корпоративных
+            информационных систем, инфраструктуры и управления
+            IT-процессами. За это время я получил практический
+            опыт работы с масштабными системами, высокими
+            требованиями к доступности и качеству сервиса.
+          </p>
+
+          <p>
+            Сегодня мой фокус — развитие в направлении
+            искусственного интеллекта, Python-разработки
+            и интеграции LLM в прикладные задачи.
+          </p>
+
+          <p>
+            Мне интересны не просто технологии сами по себе,
+            а решения, которые работают, масштабируются,
+            автоматизируют процессы и приносят измеримую пользу.
+          </p>
+        </div>
+
+        <div class="about-facts">
+          <div class="fact">
+            <span>Профессиональный опыт</span>
+            <strong>12+ лет</strong>
+          </div>
+          <div class="fact">
+            <span>Основной язык разработки</span>
+            <strong>Python</strong>
+          </div>
+          <div class="fact">
+            <span>Основной фокус</span>
+            <strong>AI Integration</strong>
+          </div>
+          <div class="fact">
+            <span>Дополнительная экспертиза</span>
+            <strong>Enterprise IT</strong>
+          </div>
+          <div class="fact">
+            <span>Инженерный подход</span>
+            <strong>End-to-End</strong>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+
+  <section class="contact-section" id="contact" aria-labelledby="contact-title">
+    <div class="container reveal">
+
+      <div class="eyebrow">06 / Let's Connect</div>
+
+      <h2 id="contact-title">
+        Есть интересная задача?
+        <span class="gradient">Давайте обсудим.</span>
+      </h2>
+
+      <p>
+        Открыт к предложениям в области AI Engineering,
+        AI Integration и развития IT-продуктов.
+      </p>
+
+      <a href="mailto:info@wtfa.ru"
+         class="button button-primary">
+        Связаться со мной ↗
+      </a>
+
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="container">
+    <div class="footer-content">
+      <div><strong>WTFA.</strong> / Engineering Lab</div>
+      <div>Александр · AI Integration &amp; IT Systems</div>
+      <div class="mono">© 2026 WTFA</div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  (function () {
+    var elements = document.querySelectorAll(".reveal");
+
+    if (!("IntersectionObserver" in window)) {
+      elements.forEach(function (element) {
+        element.classList.add("visible");
+      });
+      return;
+    }
+
+    var observer = new IntersectionObserver(
+      function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.12, rootMargin: "0px 0px -40px 0px" }
+    );
+
+    elements.forEach(function (element) {
+      observer.observe(element);
+    });
+  })();
+</script>
+
+</body>
+</html>
