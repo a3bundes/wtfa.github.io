@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WTFA. — скоро</title>
+<meta name="description" content="WTFA — AI Engineering & IT Systems. Новая версия сайта скоро.">
+<meta name="theme-color" content="#090a0f">
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+<style>
+  :root {
+    --bg: #090a0f;
+    --text: #f0f1f7;
+    --muted: #898da0;
+    --blue: #8295ff;
+    --line: rgba(255,255,255,.10);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    min-height: 100vh;
+    min-height: 100dvh;
+    display: grid;
+    place-items: center;
+    padding: 32px;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background:
+      radial-gradient(ellipse at 50% 0%, rgba(108,105,210,.16), transparent 55%);
+  }
+
+  main {
+    width: min(560px, 100%);
+    text-align: center;
+  }
+
+  .logo {
+    font-size: clamp(44px, 12vw, 76px);
+    font-weight: 800;
+    letter-spacing: -.075em;
+    line-height: 1;
+  }
+
+  .logo span { color: var(--blue); }
+
+  .tagline {
+    margin-top: 22px;
+    font-size: clamp(15px, 2.2vw, 18px);
+    color: #c3c6d6;
+  }
+
+  .rule {
+    width: 40px;
+    height: 1px;
+    margin: 34px auto;
+    background: var(--line);
+  }
+
+  .meta {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    font-size: 11px;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+  }
+
+  .dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #83d6b1;
+    box-shadow: 0 0 10px rgba(131,214,177,.6);
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+    border-bottom: 1px solid var(--line);
+    padding-bottom: 2px;
+    transition: border-color .2s ease, color .2s ease;
+  }
+
+  a:hover {
+    color: var(--text);
+    border-color: var(--blue);
+  }
+
+  a:focus-visible {
+    outline: 2px solid var(--blue);
+    outline-offset: 4px;
+    border-radius: 3px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<main>
+  <div class="logo">WTFA<span>.</span></div>
+
+  <p class="tagline">
+    Новая версия — уже на подходе.
+  </p>
+
+  <div class="rule"></div>
+
+  <div class="meta">
+    <span class="dot" aria-hidden="true"></span>
+    <a href="mailto:info@wtfa.ru">info@wtfa.ru</a>
+  </div>
+</main>
+
+</body>
+</html>
