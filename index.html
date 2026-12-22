@@ -4,12 +4,23 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#080D18">
-<title>WTFA — Where Technology Finds Application</title>
-<meta name="description" content="WTFA — независимый технологический проект: AI, автоматизация, разработка и данные">
+<title>WTFA — AI, автоматизация и разработка технологий</title>
+<meta name="description" content="WTFA — независимый технологический проект. Искусственный интеллект, AI-агенты, автоматизация, разработка цифровых продуктов и работа с данными">
+<meta property="og:site_name" content="WTFA">
+<meta property="og:locale" content="ru_RU">
 <meta property="og:title" content="WTFA — Where Technology Finds Application">
-<meta property="og:description" content="Технологии, которые работают">
+<meta property="og:description" content="Независимый проект об искусственном интеллекте, автоматизации и технологиях">
 <meta property="og:type" content="website">
+<meta property="og:url" content="https://wtfa.ru/">
+<meta property="og:image" content="https://wtfa.ru/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="WTFA — Where Technology Finds Application">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://wtfa.ru/">
+<link rel="apple-touch-icon" href="assets/icon-180.png">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16.png">
 
 <style>
 :root{
@@ -18,41 +29,49 @@
   --blue:#61AFEF;--green:#98C379;--yellow:#E5C07B;--line:#252D3A;
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
 body{
   margin:0;background:var(--bg);color:var(--text);
   font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
   -webkit-font-smoothing:antialiased;
 }
 a{color:inherit;text-decoration:none}
+a:focus-visible{outline:2px solid var(--blue);outline-offset:4px;border-radius:2px}
 .container{width:min(1080px,calc(100% - 48px));margin:auto}
 header,footer{border-color:var(--line);border-style:solid}
 header{border-width:0 0 1px}
 .header,.contact{display:flex;align-items:center;justify-content:space-between}
-.header{min-height:76px;gap:24px}
+.header{min-height:76px;gap:24px;flex-wrap:wrap}
 .logo{color:var(--blue);font-size:23px;font-weight:750;letter-spacing:-1px}
 nav{display:flex;gap:28px;color:var(--muted);font-size:14px}
 nav a:hover{color:var(--green)}
 main{padding:100px 0 40px}
 .hero{max-width:850px;margin-bottom:110px}
-.tagline,.section-label,.contact a{
-  font-family:"SFMono-Regular",Consolas,monospace;
-}
+.tagline,.section-label,.contact a{font-family:"SFMono-Regular",Consolas,monospace}
 .tagline{color:var(--green);font-size:14px;margin-bottom:22px}
 h1{font-size:clamp(42px,7vw,76px);line-height:1.08;letter-spacing:-3px;margin:0 0 24px}
 .hero p{max-width:600px;color:var(--muted);font-size:19px;margin:0}
 section{margin-bottom:100px}
-.section-label{color:var(--blue);font-size:13px;letter-spacing:1px;margin-bottom:32px}
+.section-label{color:var(--blue);font-size:13px;font-weight:400;letter-spacing:1px;margin:0 0 32px}
 .directions{display:grid;grid-template-columns:repeat(4,1fr);gap:32px}
 .direction h3{color:var(--yellow);font-size:18px;font-weight:600;margin:0 0 12px}
 .direction p{color:var(--muted);font-size:14px;line-height:1.7;margin:0}
 .about{max-width:680px}
 .about p{color:var(--muted);font-size:17px;line-height:1.8;margin:0}
+.seo{margin:0 0 48px;color:var(--muted);font-size:13px;line-height:1.9;max-width:860px}
+.seo-label{
+  display:block;
+  margin-bottom:8px;
+  color:var(--blue);
+  font:13px "SFMono-Regular",Consolas,monospace;
+  font-weight:400;
+  letter-spacing:1px;
+}
 .contact{padding:24px 0;border-top:1px solid var(--line);gap:12px}
 .contact .section-label{margin:0}
 .contact a{color:var(--green);font-size:16px}
 .contact a:hover{color:var(--yellow)}
-footer{border-width:1px 0 0;padding:24px 0;color:#667085;font-size:12px}
+footer{border-width:1px 0 0;padding:24px 0;color:#8A94A6;font-size:12px}
 @media(max-width:760px){
   .container{width:calc(100% - 36px)}
   .header{min-height:68px}
@@ -64,6 +83,7 @@ footer{border-width:1px 0 0;padding:24px 0;color:#667085;font-size:12px}
   section{margin-bottom:76px}
 }
 @media(max-width:420px){
+  .header{min-height:0;padding:14px 0;row-gap:6px}
   nav{gap:10px}
   .directions{grid-template-columns:1fr;gap:28px}
 }
@@ -92,7 +112,7 @@ footer{border-width:1px 0 0;padding:24px 0;color:#667085;font-size:12px}
   </div>
 
   <section id="directions">
-    <div class="section-label">НАПРАВЛЕНИЯ</div>
+    <h2 class="section-label">НАПРАВЛЕНИЯ</h2>
     <div class="directions">
       <article class="direction">
         <h3>Искусственный интеллект</h3>
@@ -114,12 +134,27 @@ footer{border-width:1px 0 0;padding:24px 0;color:#667085;font-size:12px}
   </section>
 
   <section id="about" class="about">
-    <div class="section-label">О ПРОЕКТЕ</div>
+    <h2 class="section-label">О ПРОЕКТЕ</h2>
     <p>WTFA — независимый технологический проект, объединяющий эксперименты, исследования и практическое применение современных цифровых инструментов</p>
   </section>
 
+  <section id="technologies" class="seo">
+    <h2 class="seo-label">ТЕХНОЛОГИИ И ИНСТРУМЕНТЫ</h2>
+    Искусственный интеллект, AI, Artificial Intelligence, AI Agents, AI-агенты,
+    LLM, Large Language Models, большие языковые модели, Generative AI,
+    Machine Learning, нейросети, локальные языковые модели, Ollama,
+    OpenAI API, API Integration, Prompt Engineering, RAG,
+    автоматизация процессов, Workflow Automation, n8n,
+    Telegram Bots, чат-боты, Docker, Docker Compose, Linux,
+    Nginx, HTTPS, PostgreSQL, SQL, Data Analytics,
+    Data Engineering, Python, JavaScript, REST API,
+    цифровые продукты, разработка программного обеспечения,
+    интеграция сервисов, обработка данных, прототипирование,
+    технологические исследования, IT automation
+  </section>
+
   <section id="contact" class="contact">
-    <div class="section-label">СВЯЗАТЬСЯ</div>
+    <h2 class="section-label">СВЯЗАТЬСЯ</h2>
     <a href="mailto:info@wtfa.ru">info@wtfa.ru</a>
   </section>
 </main>
